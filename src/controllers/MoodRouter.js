@@ -65,8 +65,10 @@ moodRouter.post("/", checkForUserJwt, async (request, response) => {
       return response.status(400).json({ message: "Mood value is required" });
     }
 
-    if (value < 0 || value > 10) {
-      return response.status(400).json({ message: "Mood value must be between 0 and 10" });
+    if (value < 1 || value > 10) {
+      return response.status(400).json({
+        message: "Mood value must be between 1 and 10",
+      });
     }
 
     const newMood = new MoodModel({
@@ -99,8 +101,10 @@ moodRouter.patch("/:moodId", checkForUserJwt, checkMoodOwnership, async (request
     const updates = {};
 
     if (value !== undefined) {
-      if (value < 0 || value > 10) {
-        return response.status(400).json({ message: "Mood value must be between 0 and 10" });
+      if (value < 1 || value > 10) {
+        return response.status(400).json({
+          message: "Mood value must be between 1 and 10",
+        });
       }
       updates.value = value;
     }
