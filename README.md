@@ -365,6 +365,8 @@ The Cloud Run deployment demonstrates that the container image was deployed to t
 
 ![Successful Google Cloud Run deployment](docs/images/deployment-health.png)
 
+[Visit live backend here.](https://the-village-api-346707799555.australia-southeast1.run.app/health)
+
 ## Project Features
 
 - Full CRUD operations for users, moods, pains and events.
